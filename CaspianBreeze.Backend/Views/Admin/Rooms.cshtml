@@ -1,0 +1,69 @@
+@model List<Room>
+@{
+    ViewData["Title"] = "Otaqlar CRUD";
+    Layout = "_AdminLayout";
+}
+
+<div class="space-y-6">
+    
+    <!-- HEADER ACTION SECTION -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">Otaqların Redaktəsi (CRUD)</h1>
+            <p class="text-xs text-zinc-500 font-light">Otel daxilindəki lüks otaq kateqoriyalarına birbaşa nəzarət edin.</p>
+        </div>
+        <a asp-action="CreateRoom" class="bg-amber-500 hover:bg-amber-600 text-black px-4 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-300 shadow">
+            <i class="fa-solid fa-circle-plus mr-1"></i> Yeni Otaq Əlavə Et
+        </a>
+    </div>
+
+    <!-- LIST OF ROOMS TABLE -->
+    <div class="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider text-[10px]">
+                        <th class="py-3 px-4">Şəkil</th>
+                        <th class="py-3 px-4">Otaq ID (Unique Key)</th>
+                        <th class="py-3 px-4">Adı</th>
+                        <th class="py-3 px-4">Qiymət (Gecəlik)</th>
+                        <th class="py-3 px-4">Maks. Qonaq</th>
+                        <th class="py-3 px-4">Reytinq</th>
+                        <th class="py-3 px-4 text-right">Fəaliyyətlər</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800/50">
+                    @foreach (var room in Model)
+                    {
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="py-4 px-4">
+                                <img src="@room.ImageUrl" alt="@room.Name" class="w-12 h-12 object-cover rounded-md border border-zinc-800" />
+                            </td>
+                            <td class="py-4 px-4 font-mono font-bold text-zinc-400">@room.Id</td>
+                            <td class="py-4 px-4 text-zinc-200 font-bold">@room.Name</td>
+                            <td class="py-4 px-4 font-mono font-bold text-amber-500">@room.PricePerNight.ToString("C0")</td>
+                            <td class="py-4 px-4 text-zinc-300">@room.MaxOccupancy nəfər</td>
+                            <td class="py-4 px-4 text-amber-400">
+                                <i class="fa-solid fa-star text-[10px] mr-0.5"></i> @room.Rating
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <div class="flex items-center justify-end space-x-2">
+                                    <a asp-action="EditRoom" asp-route-id="@room.Id" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider block transition-colors">
+                                        <i class="fa-solid fa-pen-to-square"></i> Yenilə
+                                    </a>
+                                    <form asp-action="DeleteRoom" asp-route-id="@room.Id" method="post" class="inline" onsubmit="return confirm('Bu otaq növünü verilənlər bazasından həmişəlik silməkdə tam əminsiniz?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="bg-red-950 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
+                                            <i class="fa-solid fa-trash"></i> Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

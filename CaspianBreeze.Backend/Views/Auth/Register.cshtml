@@ -1,0 +1,62 @@
+@model RegisterRequest
+@{
+    ViewData["Title"] = "Qeydiyyat Portalı";
+}
+
+<section class="py-24 min-h-[75vh] flex items-center justify-center bg-zinc-950 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md mx-auto px-4 z-10 space-y-6">
+        
+        <div class="text-center space-y-2">
+            <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-gold-500 block">Zərif Üzvlük</span>
+            <h2 class="font-serif text-3xl font-semibold text-white">Hesab Yarat</h2>
+            <div class="gold-gradient w-16 mx-auto mt-2"></div>
+        </div>
+
+        <div class="bg-zinc-900/60 p-8 rounded-3xl border border-zinc-800 space-y-6 shadow-xl backdrop-blur-sm">
+            
+            <form asp-controller="Auth" asp-action="Register" method="post" class="space-y-4">
+                @Html.AntiForgeryToken()
+                
+                <div asp-validation-summary="ModelOnly" class="text-red-400 text-xs font-semibold list-none space-y-1 bg-red-950/20 p-3 rounded-lg border border-red-500/20"></div>
+
+                <div class="space-y-1">
+                    <label asp-for="FullName" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Adınız Soyadınız *</label>
+                    <input asp-for="FullName" type="text" placeholder="Orxan Bağırov" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                    <span asp-validation-for="FullName" class="text-xs text-red-400 block mt-1"></span>
+                </div>
+
+                <div class="space-y-1">
+                    <label asp-for="Email" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">E-poçt ünvanınız *</label>
+                    <input asp-for="Email" type="email" placeholder="orxan@mail.ru" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                    <span asp-validation-for="Email" class="text-xs text-red-400 block mt-1"></span>
+                </div>
+
+                <div class="space-y-1">
+                    <label asp-for="Phone" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Mobil Nömrəniz</label>
+                    <input asp-for="Phone" type="text" placeholder="+994 50 123 45 67" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" />
+                    <span asp-validation-for="Phone" class="text-xs text-red-400 block mt-1"></span>
+                </div>
+
+                <div class="space-y-1">
+                    <label asp-for="Password" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Şifrəniz *</label>
+                    <input asp-for="Password" type="password" placeholder="•••••••• (Min. 6 işarə)" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                    <span asp-validation-for="Password" class="text-xs text-red-400 block mt-1"></span>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-700 text-black font-extrabold p-3.5 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer transition-transform duration-300 hover:scale-[1.01] mt-6 shadow-lg">
+                    <i class="fa-solid fa-user-plus mr-1"></i>
+                    <span>Qeydiyyatı Tamamla</span>
+                </button>
+            </form>
+
+            <div class="text-center pt-4 border-t border-zinc-800/50 text-xs text-zinc-400">
+                <span>Artıq qeydiyyatdan keçmisiniz?</span>
+                <a asp-controller="Auth" asp-action="Login" class="text-gold-500 font-bold hover:underline ml-1">Giriş edin</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>

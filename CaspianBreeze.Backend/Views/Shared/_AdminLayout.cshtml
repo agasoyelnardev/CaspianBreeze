@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Caspian Breeze Admin Dashboard</title>
+    
+    <!-- CSS Dependencies: Tailwind CDN + FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col md:flex-row">
+
+    <!-- LEFT ADMIN SIDEBAR -->
+    <aside class="w-full md:w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col shrink-0">
+        
+        <!-- BRANDING SECTION -->
+        <div class="p-6 border-b border-zinc-800">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 flex items-center justify-center bg-amber-600 rounded-lg">
+                    <i class="fa-solid fa-crown text-black text-sm"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-sm font-extrabold tracking-widest text-zinc-100 block">
+                        CB ADMIN
+                    </span>
+                    <span class="text-[8px] tracking-[4px] text-amber-500 uppercase block">Control Panel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTH PROFILE IN ADMIN -->
+        <div class="p-4 border-b border-zinc-800 bg-zinc-950/40 flex items-center space-x-3">
+            <div class="h-8 w-8 rounded-full bg-zinc-800 flex items-center justify-center text-amber-500 font-bold border border-amber-600/30">
+                A
+            </div>
+            <div class="text-xs truncate">
+                <span class="block font-bold text-zinc-200">@User.Identity?.Name</span>
+                <span class="text-[9px] text-zinc-500 uppercase tracking-widest block">Baş Administrator</span>
+            </div>
+        </div>
+
+        <!-- SIDEBAR NAVIGATION MENU -->
+        <nav class="flex-grow p-4 space-y-2 text-sm">
+            <a asp-controller="Admin" asp-action="Index" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all">
+                <i class="fa-solid fa-chart-line text-amber-500 w-5"></i>
+                <span>İcmal Statları</span>
+            </a>
+            
+            <a asp-controller="Admin" asp-action="Rooms" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all">
+                <i class="fa-solid fa-bed text-amber-500 w-5"></i>
+                <span>Otaqlar CRUD</span>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Bookings" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all">
+                <i class="fa-solid fa-calendar-days text-amber-500 w-5"></i>
+                <span>Rezervasiyalar</span>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Testimonials" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all">
+                <i class="fa-solid fa-star-half-stroke text-amber-500 w-5"></i>
+                <span>Müştəri Rəyləri</span>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Inquiries" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all">
+                <i class="fa-solid fa-envelope text-amber-500 w-5"></i>
+                <span>Müraciətlər</span>
+            </a>
+
+            <div class="pt-6 border-t border-zinc-800/60 my-4"></div>
+
+            <a asp-controller="Home" asp-action="Index" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white transition-all">
+                <i class="fa-solid fa-globe text-zinc-500 w-5"></i>
+                <span>Saytı Görüntülə</span>
+            </a>
+
+            <a asp-controller="Auth" asp-action="Logout" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-rose-950/30 text-rose-400 hover:text-rose-300 transition-all">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5"></i>
+                <span>Sistemdən Çıx</span>
+            </a>
+        </nav>
+
+        <!-- FOOTER INFO inside admin sidebar -->
+        <div class="p-4 border-t border-zinc-800 text-[10px] text-zinc-650 font-mono text-zinc-500 bg-zinc-950/20">
+            <span>DBeaver Sync: AKTİV</span>
+            <span class="block text-[8px] text-zinc-600 mt-1">v1.2.0-Net8.0 PostgreSQL</span>
+        </div>
+    </aside>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <main class="flex-grow flex flex-col min-w-0">
+        
+        <!-- STATUS TOP DISPATCHER BAR -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="bg-emerald-950/80 border-b border-emerald-500/30 text-emerald-300 p-4 text-xs font-semibold tracking-wide">
+                <i class="fa-solid fa-circle-check mr-2"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="bg-rose-950/80 border-b border-rose-500/30 text-rose-300 p-4 text-xs font-semibold tracking-wide">
+                <i class="fa-solid fa-triangle-exclamation mr-2"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- SUB VIEW GRAPHICS PORTAL -->
+        <div class="p-6 md:p-8 space-y-8 flex-grow">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- JS Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

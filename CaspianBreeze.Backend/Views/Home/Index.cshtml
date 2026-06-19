@@ -1,0 +1,282 @@
+@{
+    ViewData["Title"] = "Xoş Gəldiniz";
+    var rooms = ViewBag.Rooms as List<Room> ?? new List<Room>();
+    var testimonials = ViewBag.Testimonials as List<Testimonial> ?? new List<Testimonial>();
+}
+
+<!-- HERO SEGMENT -->
+<section id="hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-zinc-950">
+    <!-- Decorative Ambient Lights -->
+    <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 text-center z-10 space-y-8">
+        <span class="text-xs uppercase font-extrabold tracking-[0.35em] text-gold-500 block animate-pulse">
+            Premium Xəzər Sahili İstirahəti
+        </span>
+        
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white leading-none">
+            Keçmişin Zərifliyi, <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-gold-500 to-amber-600">Gələcəyin Lüksü</span>
+        </h1>
+
+        <div class="gold-gradient w-48 mx-auto my-6"></div>
+
+        <p class="max-w-2xl mx-auto text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
+            Bakının incisi Nardaran sahilində yerləşən Caspian Breeze Resort & Spa, sizə xüsusi qumsal çimərlik, qızdırılan termal su hovuzları və şəxsi butler xidməti təklif edir.
+        </p>
+
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a asp-controller="Bookings" asp-action="Create" class="w-full sm:w-auto bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-700 text-black font-extrabold px-8 py-4 rounded-lg text-xs uppercase tracking-wider shadow-lg transition-all duration-300 hover:scale-105 inline-block">
+                <i class="fa-solid fa-calendar-check mr-2"></i> On-line Rezervasiya
+            </a>
+            <a href="#rooms" class="w-full sm:w-auto border border-zinc-800 hover:border-gold-500 hover:bg-zinc-900/50 text-zinc-300 hover:text-white px-8 py-4 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 inline-block">
+                Otaqlarımızı Kəşf Edin
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ROOMS showcase GRID SECTION -->
+<section id="rooms" class="py-24 bg-[#0a0a0a] border-t border-zinc-900/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-gold-500 block">Süitlərimiz & Villalarımız</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white">Xüsusi Seçilmiş İstirahət Otaqları</h2>
+            <div class="gold-gradient w-24 mx-auto my-4"></div>
+            <p class="text-xs text-zinc-400 max-w-lg mx-auto font-light">Bütün otaq tipləri ən müasir texnologiyalar, ortopedik çarpayılar və heyranedici dəniz mənzərəsi ilə təchiz olunub.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach (var room in rooms)
+            {
+                <div class="bg-zinc-900/40 border border-zinc-800/60 rounded-2xl overflow-hidden hover:border-gold-500/40 transition-all duration-500 group flex flex-col justify-between h-full">
+                    
+                    <div class="relative overflow-hidden shrink-0">
+                        <!-- Image wrapper with zooming transitions -->
+                        <img src="@room.ImageUrl" alt="@room.Name" class="w-full h-64 object-cover transform scale-100 group-hover:scale-105 duration-500 ease-out" />
+                        
+                        <!-- Top floating price badge -->
+                        <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-gold-500/30 text-gold-500 text-xs font-mono font-bold">
+                            @room.PricePerNight.ToString("C0") / Gecə
+                        </div>
+
+                        <!-- Capacity indicator -->
+                        <div class="absolute bottom-4 left-4 bg-zinc-950/70 backdrop-blur-sm px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider text-zinc-300">
+                            <i class="fa-solid fa-users mr-1"></i> Maks: @room.MaxOccupancy Nəfər
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-serif text-lg font-bold text-zinc-100 block truncate">@room.Name</h3>
+                                <div class="flex items-center text-amber-400 space-x-1 shrink-0 text-xs font-bold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>@room.Rating</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed font-light line-clamp-3">
+                                @room.Description
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-zinc-800/50 mt-auto">
+                            <a asp-controller="Bookings" asp-action="Create" asp-route-roomId="@room.Id" class="w-full text-center bg-zinc-950 hover:bg-gold-600 text-gold-500 hover:text-black border border-gold-500/20 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider block transition-all duration-300">
+                                <i class="fa-solid fa-key mr-1.5"></i> Dərhal Rezerv Et
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            }
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES GRID SEGMENT -->
+<section id="services" class="py-24 bg-zinc-950 border-t border-zinc-900 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-gold-500 block">Eksklüziv Xidmətlərimiz</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white">Yüksək Klas Xidmət Səviyyəsi</h2>
+            <div class="gold-gradient w-24 mx-auto my-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 space-y-4">
+                <div class="h-12 w-12 rounded-lg bg-gold-600/10 border border-gold-500/20 flex items-center justify-center text-gold-500 text-xl">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-zinc-100">Butler Xidməti</h3>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                    Hər bir qonağımız üçün təyin edilən şəxsi konsyerj, eksklüziv səyahətlərinizin və istəklərinizin 24/7 reallaşmasını təmin edir.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 space-y-4">
+                <div class="h-12 w-12 rounded-lg bg-gold-600/10 border border-gold-500/20 flex items-center justify-center text-gold-500 text-xl">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-zinc-100">Termal Spa & Wellness</h3>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                    İsti mineral sularla təchiz olunan daxili və xarici termal hovuzlar, masaj və fərdi detoks müalicələri ilə bədəninizi yeniləyin.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 space-y-4">
+                <div class="h-12 w-12 rounded-lg bg-gold-600/10 border border-gold-500/20 flex items-center justify-center text-gold-500 text-xl">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-zinc-100">Gurme Restoranlar</h3>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                    Dünyaca məşhur Michelin ulduzlu aşpazlarımızın dəniz sahilində təqdim etdiyi zərif menyular ilə qastronomik səyahətə çıxın.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- REVIEWS/TESTIMONIALS SLIDER SECTION -->
+<section id="reviews" class="py-24 bg-[#0a0a0a] border-t border-zinc-900 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-gold-500 block">Qonaq Rəyləri</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white font-normal">Səyahətçilər Nə Deyirlər?</h2>
+            <div class="gold-gradient w-24 mx-auto my-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-4 space-y-4 text-center lg:text-left">
+                <div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800 flex flex-col items-center lg:items-start space-y-2">
+                    <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-extrabold">Ortalama Reytinq</span>
+                    <div class="flex items-baseline space-x-2">
+                        <span class="text-4xl font-extrabold text-gold-500">4.9</span>
+                        <span class="text-xs text-zinc-500">/ 5.0</span>
+                    </div>
+                    <div class="flex items-center text-amber-400 space-x-1 py-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                @if (testimonials.Count == 0)
+                {
+                    <div class="col-span-2 text-center py-8 text-zinc-500 text-xs font-light">
+                        Hələ rəy daxil edilməyib. Əziz qonaq, ilk rəyi siz daxil edin.
+                    </div>
+                }
+                @foreach (var r in testimonials)
+                {
+                    <div class="bg-zinc-900/30 p-6 rounded-2xl border border-zinc-800/80 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs text-zinc-200 block">@r.Name</span>
+                                <span class="text-[9px] bg-gold-600/10 text-gold-500 font-mono font-bold px-2 py-0.5 rounded uppercase">
+                                    @r.RoomCategory
+                                </span>
+                            </div>
+                            <div class="flex text-amber-500 text-[10px]">
+                                @for(int i = 0; i< r.Rating; i++)
+                                {
+                                    <i class="fa-solid fa-star mr-0.5"></i>
+                                }
+                            </div>
+                            <p class="text-[11px] text-zinc-400 italic font-light leading-relaxed">
+                                "@r.Comment"
+                            </p>
+                        </div>
+                        <span class="text-[9px] text-zinc-650 font-mono block text-zinc-500 mt-2">@r.Date</span>
+                    </div>
+                }
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ AND CONTACT INQUIRY SECTION -->
+<section id="contact" class="py-24 bg-zinc-950 border-t border-zinc-900 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-gold-500 block">Sualınız Var?</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white font-normal">Destək & Concierge Desk</h2>
+            <div class="gold-gradient w-24 mx-auto my-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            
+            <!-- LEFT COLUMN: FAQ info boards -->
+            <div class="space-y-6">
+                <div class="bg-zinc-900/20 p-6 rounded-2xl border border-zinc-800/70">
+                    <h4 class="text-gold-500 text-xs font-bold uppercase tracking-wider mb-2">Oteldə giriş və çıxış saatları neçədir?</h4>
+                    <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                        Standart giriş saatı 15:00, çıxış saatı isə 12:00 təyin edilib. Müsaitlik daxilində və şəxsi butlerinizi məlumatlandıraraq erkən daxilolma edə bilərsiniz.
+                    </p>
+                </div>
+                
+                <div class="bg-zinc-900/20 p-6 rounded-2xl border border-zinc-800/70">
+                    <h4 class="text-gold-500 text-xs font-bold uppercase tracking-wider mb-2">Ön-rezervasiya ödənişlidir?</h4>
+                    <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                        Xeyr, Caspian Breeze on-line portalında edilən ilkin rezervasiyalar heç bir ön-ödəniş və ya kart məlumatı tələb etmir. Ödəniş yalnız oteldə rəsmiləşir.
+                    </p>
+                </div>
+
+                <div class="bg-zinc-900/20 p-6 rounded-2xl border border-zinc-800/70">
+                    <h4 class="text-gold-500 text-xs font-bold uppercase tracking-wider mb-2">Hava limanı transferi mövcuddur?</h4>
+                    <p class="text-xs text-zinc-400 font-light leading-relaxed">
+                        Bəli, VIP Penthouse və Villa qonaqlarımız üçün lüks avtomobillərlə (Heydər Əliyev adına Hava Limanından otelə) iki tərəfli ödənişsiz transfer təmin olunur.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Contact submission form -->
+            <div class="bg-zinc-900/40 p-8 rounded-3xl border border-zinc-800 space-y-6">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-zinc-100 mb-1">Bizə məktub yazın</h3>
+                    <p class="text-[11px] text-zinc-500">Məzun və ya fərdi təklifləriniz haqqında yazın, komandamız dərhal geri dönsün.</p>
+                </div>
+
+                <form asp-controller="Home" asp-action="SubmitInquiry" method="post" class="space-y-4">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Adınız Soyadınız *</label>
+                            <input type="text" name="Name" placeholder="Orxan Bağırov" required class="w-full bg-zinc-950/80 border border-zinc-800 focus:border-gold-500 text-xs rounded-lg p-3 outline-none text-white transition-all duration-300" />
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">E-poçt ünvanınız *</label>
+                            <input type="email" name="Email" placeholder="orxan@mail.ru" required class="w-full bg-zinc-950/80 border border-zinc-800 focus:border-gold-500 text-xs rounded-lg p-3 outline-none text-white transition-all duration-300" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Müraciət mətni *</label>
+                        <textarea name="Message" rows="3" required placeholder="Sualınız və ya istəkləriniz haqqında yazın..." class="w-full bg-zinc-950/80 border border-zinc-800 focus:border-gold-500 text-xs rounded-lg p-3 outline-none text-white resize-none transition-all duration-300"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-700 text-black font-extrabold p-3 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer transition-transform duration-300 hover:scale-[1.01]">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Mesajı Göndər</span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+</section>

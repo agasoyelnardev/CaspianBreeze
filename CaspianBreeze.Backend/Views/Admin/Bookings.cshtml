@@ -1,0 +1,100 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "Rezervasiyalar siyahısı";
+    Layout = "_AdminLayout";
+}
+
+<div class="space-y-6">
+    
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">Rezervasiya Sistem Girdiləri</h1>
+        <p class="text-xs text-zinc-500 font-light">Müştərilərinizdən gələn bütün aktiv rezervasiyaları və onların daxilolma və çıxış statuslarını idarə edin.</p>
+    </div>
+
+    <!-- BOOKINGS DATA TABLE -->
+    <div class="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider text-[10px]">
+                        <th class="py-3 px-4">Rezerv ID</th>
+                        <th class="py-3 px-4">Qonaq</th>
+                        <th class="py-3 px-4">Əlaqə</th>
+                        <th class="py-3 px-4">Otaq Sinfi</th>
+                        <th class="py-3 px-4">Giriş / Çıxış</th>
+                        <th class="py-3 px-4">Gecəlik qiymət</th>
+                        <th class="py-3 px-4">Ödəniş / Status</th>
+                        <th class="py-3 px-4 text-right">Fəaliyyət</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800/50">
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8" class="py-8 text-center text-zinc-500 text-xs font-light">Sistemdə heç bir rezervasiya təyin olunmayıb.</td>
+                        </tr>
+                    }
+                    @foreach (var booking in Model)
+                    {
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="py-4 px-4 font-mono font-bold text-zinc-500" title="@booking.Id">
+                                @booking.Id.ToString().Substring(0, 8)...
+                            </td>
+                            <td class="py-4 px-4 font-bold text-zinc-200">
+                                @booking.GuestFullName
+                            </td>
+                            <td class="py-4 px-4 text-zinc-400">
+                                <span class="block">@booking.GuestEmail</span>
+                                <span class="block text-[10px] text-zinc-500">@booking.GuestPhone</span>
+                            </td>
+                            <td class="py-4 px-4 text-zinc-300 font-semibold">
+                                @booking.Room?.Name
+                            </td>
+                            <td class="py-4 px-4 text-zinc-400 font-mono text-[10px] space-y-0.5">
+                                <span class="block"><span class="text-zinc-600">G:</span> @booking.CheckIn.ToString("dd MMMM yyyy")</span>
+                                <span class="block"><span class="text-zinc-600">Ç:</span> @booking.CheckOut.ToString("dd MMMM yyyy")</span>
+                            </td>
+                            <td class="py-4 px-4 font-mono font-bold text-amber-500">
+                                @booking.TotalPrice.ToString("C0")
+                            </td>
+                            <td class="py-4 px-4">
+                                @if (booking.IsConfirmed)
+                                {
+                                    <span class="px-2 py-0.5 rounded text-[9px] uppercase font-bold tracking-wide bg-emerald-950/80 text-emerald-300 border border-emerald-500/20">
+                                        Ödənildi / Aktiv
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="px-2 py-0.5 rounded text-[9px] uppercase font-bold tracking-wide bg-amber-950/80 text-amber-300 border border-amber-500/20">
+                                        Gözləyir (Yeni)
+                                    </span>
+                                }
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <div class="flex items-center justify-end space-x-1.5">
+                                    @if (!booking.IsConfirmed)
+                                    {
+                                        <form asp-action="ConfirmBooking" asp-route-id="@booking.Id" method="post" class="inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-black px-2.5 py-1.5 rounded text-[10px] font-extrabold cursor-pointer transition-colors uppercase tracking-wider">
+                                                <i class="fa-solid fa-check mr-1"></i> Təsdiqlə
+                                            </button>
+                                        </form>
+                                    }
+                                    <form asp-action="DeleteBooking" asp-route-id="@booking.Id" method="post" class="inline" onsubmit="return confirm('Bu Rezervasiyanı ləğv etməyə və sıradan silməyə əminsiniz?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="bg-red-950 hover:bg-red-900 border border-red-500/30 text-red-400 px-2.5 py-1.5 rounded text-[10px] font-bold cursor-pointer transition-colors uppercase tracking-wider">
+                                            <i class="fa-solid fa-trash mr-1"></i> Ləğv Et
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

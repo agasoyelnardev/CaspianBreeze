@@ -1,0 +1,72 @@
+@model Room
+@{
+    ViewData["Title"] = "Yeni Otaq Əlavə Et";
+    Layout = "_AdminLayout";
+}
+
+<div class="max-w-2xl mx-auto space-y-6">
+    
+    <div>
+        <a asp-action="Rooms" class="text-xs text-zinc-500 hover:text-white transition-colors"><i class="fa-solid fa-arrow-left mr-1"></i> Siyahıya Qayıt</a>
+        <h1 class="text-2xl font-serif font-bold text-white mt-2">Yeni Premium Otaq Növü</h1>
+        <p class="text-xs text-zinc-550 text-zinc-400">Verilənlər bazasına yeni otaq və ya fərdi villa məlumatları əlavə edin.</p>
+    </div>
+
+    <div class="bg-zinc-900/40 p-8 rounded-2xl border border-zinc-800">
+        
+        <form asp-action="CreateRoom" method="post" class="space-y-4">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-red-400 text-xs font-semibold list-none bg-red-950/25 p-3 rounded-lg border border-red-500/20 mb-3"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <label asp-for="Id" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Unikal ID Kodu * (Məsələn: kral-villa-2)</label>
+                    <input asp-for="Id" type="text" placeholder="kral-villa-2" class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" required />
+                    <span asp-validation-for="Id" class="text-xs text-red-400 block"></span>
+                </div>
+                <div class="space-y-1">
+                    <label asp-for="Name" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Otaq Adı *</label>
+                    <input asp-for="Name" type="text" placeholder="Lüks Dəniz Panoramlı Villa" class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" required />
+                    <span asp-validation-for="Name" class="text-xs text-red-500 block"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1">
+                    <label asp-for="PricePerNight" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Gecəlik Qiymət (AZN) *</label>
+                    <input asp-for="PricePerNight" type="number" step="0.01" placeholder="450" class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" required />
+                    <span asp-validation-for="PricePerNight" class="text-xs text-red-500 block"></span>
+                </div>
+                <div class="space-y-1">
+                    <label asp-for="MaxOccupancy" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Maks. Qonaq Sayı *</label>
+                    <input asp-for="MaxOccupancy" type="number" placeholder="4" class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" required />
+                    <span asp-validation-for="MaxOccupancy" class="text-xs text-red-400 block"></span>
+                </div>
+                <div class="space-y-1">
+                    <label asp-for="Rating" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Reytinq (Ulduz) *</label>
+                    <input asp-for="Rating" type="number" step="0.1" min="1" max="5" placeholder="4.9" class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" required />
+                    <span asp-validation-for="Rating" class="text-xs text-red-400 block"></span>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label asp-for="ImageUrl" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Resm / Şəkil linki (URL adres)</label>
+                <input asp-for="ImageUrl" type="url" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white focus:border-amber-500" />
+                <span asp-validation-for="ImageUrl" class="text-xs text-red-400 block"></span>
+            </div>
+
+            <div class="space-y-1">
+                <label asp-for="Description" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Ətraflı Təsviri *</label>
+                <textarea asp-for="Description" rows="4" placeholder="Otaq daxili şərait elementləri (sauna, minibar, fərdi terras)..." class="w-full bg-zinc-950 border border-zinc-800 text-xs rounded-lg p-3 outline-none text-white resize-none focus:border-amber-500" required></textarea>
+                <span asp-validation-for="Description" class="text-xs text-red-400 block"></span>
+            </div>
+
+            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-extrabold p-3 rounded-lg text-xs uppercase tracking-wider transition-all duration-300">
+                <i class="fa-solid fa-floppy-disk mr-1"></i> Bazaya Əlavə Et
+            </button>
+        </form>
+
+    </div>
+
+</div>

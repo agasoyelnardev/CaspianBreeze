@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Caspian Breeze Resort & Spa - MVC Portal</title>
+    
+    <!-- CSS Dependencies: Tailwind CDN + FontAwesome + site.css -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <script>
+        // Set Tailwind customized configs for gold themes
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-zinc-100 min-h-screen flex flex-col selection:bg-gold-500 selection:text-black">
+
+    <!-- TOP HEADER / BRAND BAR -->
+    <header class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- BRAND LOGO -->
+            <a href="/" class="flex items-center space-x-3 group">
+                <div class="h-10 w-10 flex items-center justify-center bg-gradient-to-tr from-gold-600 to-gold-500 rounded-lg shadow-lg">
+                    <i class="fa-solid fa-crown text-black text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-lg font-bold tracking-widest text-zinc-100 group-hover:text-gold-500 transition-colors block">
+                        CASPIAN BREEZE
+                    </span>
+                    <span class="text-[7px] tracking-[6px] text-gold-500 uppercase font-sans block">Resort & Spa</span>
+                </div>
+            </a>
+
+            <!-- NAVIGATION LINKS -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wider uppercase">
+                <a href="#hero" class="text-zinc-300 hover:text-gold-500 transition-colors">Ana Səhifə</a>
+                <a href="#rooms" class="text-zinc-300 hover:text-gold-500 transition-colors">Otaqlar</a>
+                <a href="#services" class="text-zinc-300 hover:text-gold-500 transition-colors">Xidmətlər</a>
+                <a href="#reviews" class="text-zinc-300 hover:text-gold-500 transition-colors">Rəylər</a>
+                <a href="#contact" class="text-zinc-300 hover:text-gold-500 transition-colors">Əlaqə</a>
+            </nav>
+
+            <!-- AUTH & ADMIN PANEL CONTROLS -->
+            <div class="flex items-center space-x-4">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="hidden sm:flex flex-col text-right">
+                        <span class="text-xs text-zinc-400">Xoş gəldiniz,</span>
+                        <span class="text-xs font-bold text-gold-500">@User.Identity.Name</span>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <!-- Admin Panel Access link -->
+                        <a asp-controller="Admin" asp-action="Index" class="bg-amber-600/20 hover:bg-amber-600 text-amber-500 hover:text-black border border-amber-600 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                            <i class="fa-solid fa-gauge-high mr-1"></i> Admin Panel
+                        </a>
+                    }
+
+                    <a asp-controller="Auth" asp-action="Logout" class="text-zinc-400 hover:text-red-500 text-xs font-bold uppercase transition-colors" title="Çıxış">
+                        <i class="fa-solid fa-sign-out-alt text-lg"></i>
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Auth" asp-action="Login" class="text-zinc-300 hover:text-gold-500 text-xs font-bold uppercase px-2 py-1 transition-colors">
+                        Giriş
+                    </a>
+                    <a asp-controller="Auth" asp-action="Register" class="bg-gold-600 hover:bg-gold-500 text-black px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all duration-300 shadow">
+                        Qeydiyyat
+                    </a>
+                }
+            </div>
+
+        </div>
+    </header>
+
+    <!-- STATUS MESSAGES DISPATCHER -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="bg-emerald-950/80 border-b border-emerald-500/30 text-emerald-300 p-4 text-center text-xs font-semibold tracking-wide animate-pulse">
+            <i class="fa-solid fa-circle-check mr-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="bg-rose-950/80 border-b border-rose-500/30 text-rose-300 p-4 text-center text-xs font-semibold tracking-wide">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- MAIN BODY PORTAL -->
+    <main class="flex-grow">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER PANEL -->
+    <footer class="bg-zinc-950 border-t border-zinc-800/80 py-16 text-zinc-400 font-light mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="h-8 w-8 flex items-center justify-center bg-gold-600 rounded-lg">
+                            <i class="fa-solid fa-crown text-black text-sm"></i>
+                        </div>
+                        <span class="font-serif text-base font-bold tracking-widest text-zinc-100">CASPIAN BREEZE</span>
+                    </div>
+                    <p class="text-zinc-500 text-xs leading-relaxed">
+                        Xəzərin sahilində unudulmaz tətil, premium sarsılmaz lüks rahatlıq və hər bir xırda təfərrüatın ucalığı.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-500 font-semibold tracking-wider text-xs uppercase mb-4">Naviqasiya</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#hero" class="hover:text-gold-500 transition-colors">Ana Səhifə</a></li>
+                        <li><a href="#rooms" class="hover:text-gold-500 transition-colors">Otaqlar & Süitlər</a></li>
+                        <li><a href="#services" class="hover:text-gold-500 transition-colors">Xidmətlərimiz</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-500 font-semibold tracking-wider text-xs uppercase mb-4">Lüks Zona</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><span class="text-zinc-500">Premium Sahil Klubu</span></li>
+                        <li><span class="text-zinc-500">Qızdırılan Termal Hovuz</span></li>
+                        <li><span class="text-zinc-500">Michelin Qastronomiya Masası</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-500 font-semibold tracking-wider text-xs uppercase mb-4">Təhlükəsizlik</h4>
+                    <div class="flex items-center space-x-2 bg-zinc-900 border border-zinc-800 p-3 rounded-xl max-w-fit mb-3">
+                        <i class="fa-solid fa-shield-halved text-gold-500"></i>
+                        <span class="text-[10px] text-zinc-300 uppercase font-bold tracking-wider font-sans">Zəmanətli Rezerv</span>
+                    </div>
+                    <p class="text-[10px] text-zinc-500 leading-relaxed">
+                        İnternet üzərindən edilən hər bir ön-rezervasiya ödənişsizdir və oteldə sərbəst ləğv edilə bilər.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-zinc-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500">
+                <span>© @DateTime.Now.Year Caspian Breeze Resort. All rights reserved. Baku, Azerbaijan.</span>
+                <span class="text-gold-500 font-mono text-[10px] uppercase border border-gold-500/20 px-2 py-1 rounded">ASP.NET MVC 8.0</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    
+    <!-- ==================== ELEGANT VIRTUAL BUTLER CHATBOT INTEGRATION ==================== -->
+    <div class="fixed bottom-6 right-6 z-50 font-sans text-left" id="mvc-chatbot-container">
+        <!-- Floating Chat Overlay Panel (Hidden by default) -->
+        <div id="mvc-chatbot-panel" class="hidden mb-4 w-[calc(100vw-32px)] sm:w-96 h-[500px] bg-zinc-950/95 backdrop-blur-lg border border-zinc-800/80 rounded-2xl flex flex-col shadow-2xl overflow-hidden transition-all duration-300 transform scale-95 opacity-0 translate-y-8">
+            
+            <!-- Header -->
+            <div class="p-4 bg-gradient-to-r from-zinc-900/40 via-zinc-900 to-zinc-950 border-b border-zinc-800/60 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="h-9 w-9 rounded-full bg-gold-600/10 border border-gold-500/35 flex items-center justify-center text-gold-500 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                        <i class="fa-solid fa-robot animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-100 flex items-center gap-1.5 font-serif">
+                            Caspian Butler <i class="fa-solid fa-wand-magic-sparkles text-gold-500 text-[10px]"></i>
+                        </h3>
+                        <p class="text-[10px] text-zinc-400 flex items-center gap-1">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            Virtual Köməkçi • 24/7
+                        </p>
+                    </div>
+                </div>
+                <button onclick="toggleMvcChatbot()" class="text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-zinc-900 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Conversation flow list -->
+            <div id="mvc-chat-history" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-zinc-800 scrollbar-track-transparent">
+                <!-- Initial Greeting -->
+                <div class="flex items-start gap-2.5 justify-start">
+                    <div class="h-7 w-7 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-gold-500 shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="p-3 rounded-2xl text-xs leading-relaxed max-w-[80%] shadow-md bg-zinc-900/60 text-zinc-300 border border-zinc-800/50 rounded-tl-none font-light">
+                        Salam! Mən Caspian Breeze Virtual Butler xidmətinizəm. Bizim ultra-lüks suitlərimiz, villalarımız, termal spa və eksklüziv xidmətlərimiz haqqında sizə məlumat verməkdən çox şad olaram. Necə kömək edə bilərəm?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion chips -->
+            <div id="mvc-chat-suggestions" class="px-4 pb-2 pt-1 border-t border-zinc-900 bg-zinc-950/20">
+                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-extrabold flex items-center gap-1.5 mb-2">
+                    <i class="fa-solid fa-circle-question text-gold-500"></i> Tez-tez verilən suallar:
+                </p>
+                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    <button onclick="sendSuggestion('Xəzər Sultan Penthouse qiyməti nə qədərdir?')" class="text-[10px] text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-gold-500/30 px-2 py-1 rounded-xl transition-all text-left duration-300 cursor-pointer">
+                        Xəzər Sultan qiyməti?
+                    </button>
+                    <button onclick="sendSuggestion('Hava limanı transferi pulludur?')" class="text-[10px] text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-gold-500/30 px-2 py-1 rounded-xl transition-all text-left duration-300 cursor-pointer">
+                        Transfer pulludur?
+                    </button>
+                    <button onclick="sendSuggestion('Uşaqlarla gəlmək olar? Maksimum neçə nəfər?')" class="text-[10px] text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-gold-500/30 px-2 py-1 rounded-xl transition-all text-left duration-300 cursor-pointer">
+                        Uşaqlarla gəlmək olar?
+                    </button>
+                    <button onclick="sendSuggestion('Ön-ödəniş tələb olunur?')" class="text-[10px] text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-gold-500/30 px-2 py-1 rounded-xl transition-all text-left duration-300 cursor-pointer">
+                        Ön-ödəniş lazımdır?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Form -->
+            <form id="mvc-chat-form" onsubmit="handleMvcChatSubmit(event)" class="p-3 bg-zinc-900/30 border-t border-zinc-900 flex items-center space-x-2">
+                <input
+                    type="text"
+                    id="mvc-chat-input"
+                    placeholder="Sualınızı yazın..."
+                    class="flex-1 bg-zinc-950 border border-zinc-800 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none transition-colors"
+                />
+                <button
+                    type="submit"
+                    class="h-9 w-9 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-700 text-black flex items-center justify-center transition-all duration-300 transform active:scale-95 cursor-pointer"
+                >
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Toggle Trigger Button -->
+        <button
+            onclick="toggleMvcChatbot()"
+            class="h-14 w-14 rounded-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-600 hover:to-gold-700 text-black shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none relative group cursor-pointer"
+            aria-label="Butleri Aç"
+        >
+            <span class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-600 opacity-30 group-hover:opacity-100 blur-md transition-opacity duration-300 animate-pulse"></span>
+            <span class="relative z-10 text-xl" id="mvc-chatbot-button-icon">
+                <i class="fa-solid fa-comments"></i>
+            </span>
+        </button>
+    </div>
+
+    <script>
+        let isMvcChatOpen = false;
+        let chatMemory = [];
+
+        function toggleMvcChatbot() {
+            const panel = document.getElementById('mvc-chatbot-panel');
+            const icon = document.getElementById('mvc-chatbot-button-icon');
+            
+            isMvcChatOpen = !isMvcChatOpen;
+            
+            if (isMvcChatOpen) {
+                panel.classList.remove('hidden');
+                // Allow animation rendering
+                setTimeout(() => {
+                    panel.classList.remove('scale-95', 'opacity-0', 'translate-y-8');
+                }, 10);
+                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                panel.classList.add('scale-95', 'opacity-0', 'translate-y-8');
+                setTimeout(() => {
+                    panel.classList.add('hidden');
+                }, 300);
+                icon.innerHTML = '<i class="fa-solid fa-comments"></i>';
+            }
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('mvc-chat-input').value = text;
+            handleMvcChatSubmit(new Event('submit'));
+        }
+
+        async function handleMvcChatSubmit(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('mvc-chat-input');
+            const message = inputEl.value.trim();
+            if (!message) return;
+
+            inputEl.value = '';
+            appendMessage('user', message);
+
+            // Add loading indicator
+            const loadingId = appendLoadingIndicator();
+
+            try {
+                // Send payload matching ASP.NET Core controller params exactly
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        history: chatMemory
+                    })
+                });
+
+                removeLoadingIndicator(loadingId);
+
+                if (!response.ok) {
+                    throw new Error('API down');
+                }
+
+                const data = await response.json();
+                appendMessage('model', data.text || 'Məlumat tapılmadı.');
+
+                // Store in local memory
+                chatMemory.push({ role: 'user', text: message });
+                chatMemory.push({ role: 'model', text: data.text });
+                
+                // Hide suggestions box after first prompt
+                const suggestionsBox = document.getElementById('mvc-chat-suggestions');
+                if (suggestionsBox) {
+                    suggestionsBox.classList.add('hidden');
+                }
+
+            } catch (err) {
+                removeLoadingIndicator(loadingId);
+                appendMessage('model', "Üzr istəyirik, sual-cavab sisteminə qoşulmaq mümkün olmadı. Lütfən yenidən yoxlayın.");
+                console.error(err);
+            }
+        }
+
+        function appendMessage(role, text) {
+            const historyContainer = document.getElementById('mvc-chat-history');
+            const isBot = role === 'model';
+            
+            const outerDiv = document.createElement('div');
+            outerDiv.className = `flex items-start gap-2.5 ${isBot ? 'justify-start' : 'justify-end'}`;
+
+            let avatarHtml = '';
+            if (isBot) {
+                avatarHtml = `
+                    <div class="h-7 w-7 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-gold-500 shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                `;
+            }
+
+            const bubbleHtml = `
+                <div class="p-3 rounded-2xl text-xs leading-relaxed max-w-[80%] shadow-md whitespace-pre-wrap ${
+                    isBot 
+                        ? 'bg-zinc-900/60 text-zinc-300 border border-zinc-800/50 rounded-tl-none font-light' 
+                        : 'bg-gradient-to-br from-gold-600 to-gold-500 text-black font-semibold rounded-tr-none'
+                }">
+                    ${text}
+                </div>
+            `;
+
+            let trailingAvatarHtml = '';
+            if (!isBot) {
+                trailingAvatarHtml = `
+                    <div class="h-7 w-7 rounded-lg bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-500 shrink-0">
+                        <i class="fa-solid fa-user text-xs"></i>
+                    </div>
+                `;
+            }
+
+            outerDiv.innerHTML = avatarHtml + bubbleHtml + trailingAvatarHtml;
+            historyContainer.appendChild(outerDiv);
+            historyContainer.scrollTop = historyContainer.scrollHeight;
+        }
+
+        function appendLoadingIndicator() {
+            const historyContainer = document.getElementById('mvc-chat-history');
+            const uniqueId = "loading-" + Date.now();
+            
+            const outerDiv = document.createElement('div');
+            outerDiv.id = uniqueId;
+            outerDiv.className = "flex items-start gap-2.5 justify-start";
+            
+            outerDiv.innerHTML = `
+                <div class="h-7 w-7 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-gold-500 shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="p-3 bg-zinc-900/60 border border-zinc-800/50 rounded-2xl rounded-tl-none text-zinc-300 flex items-center space-x-1.5 py-4">
+                    <span class="h-1.5 w-1.5 rounded-full bg-gold-500 animate-bounce" style="animation-delay:-0.3s"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-gold-500 animate-bounce" style="animation-delay:-0.15s"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-gold-500 animate-bounce"></span>
+                </div>
+            `;
+            
+            historyContainer.appendChild(outerDiv);
+            historyContainer.scrollTop = historyContainer.scrollHeight;
+            return uniqueId;
+        }
+
+        function removeLoadingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

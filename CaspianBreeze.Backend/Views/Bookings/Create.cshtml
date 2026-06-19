@@ -1,0 +1,108 @@
+@model Booking
+@{
+    ViewData["Title"] = "Otaq Rezervasiyası";
+    var rooms = ViewBag.Rooms as List<Room> ?? new List<Room>();
+    var selectedRoomId = ViewBag.SelectedRoomId as string;
+}
+
+<section class="py-24 bg-zinc-950 relative overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-4 z-10 space-y-8">
+        
+        <div class="text-center space-y-2">
+            <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-gold-500 block">Butik Könüllülük</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Lüks Otaq Rezerv Et</h2>
+            <div class="gold-gradient w-24 mx-auto my-3"></div>
+            <p class="text-xs text-zinc-400 font-light max-w-md mx-auto">İnternet üzərindən qeydə alınan hər bir sifariş tam ödənişsizdir. Ödəniş və təsdiq oteldə reallaşır.</p>
+        </div>
+
+        <div class="bg-zinc-900/40 p-8 sm:p-10 rounded-3xl border border-zinc-800 space-y-8 shadow-2xl">
+            
+            <form asp-controller="Bookings" asp-action="Create" method="post" class="space-y-6">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-red-400 text-xs font-semibold list-none bg-red-950/20 p-4 rounded-lg border border-red-500/20"></div>
+
+                <!-- SELECT ROOM TYPE (Dynamic from database!) -->
+                <div class="space-y-1">
+                    <label asp-for="RoomId" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Otaq / Villa növünü seçin *</label>
+                    <select asp-for="RoomId" required class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors cursor-pointer">
+                        <option value="">-- Otaq kateqoriyası --</option>
+                        @foreach (var room in rooms)
+                        {
+                            if (room.Id == selectedRoomId)
+                            {
+                                <option value="@room.Id" selected>@room.Name (@room.PricePerNight.ToString("C0") / Gecə)</option>
+                            }
+                            else
+                            {
+                                <option value="@room.Id">@room.Name (@room.PricePerNight.ToString("C0") / Gecə)</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="RoomId" class="text-xs text-red-400 block"></span>
+                </div>
+
+                <!-- GUEST INFO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label asp-for="GuestFullName" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Adınız Soyadınız *</label>
+                        <input asp-for="GuestFullName" type="text" placeholder="Orxan Bağırov" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="GuestFullName" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label asp-for="GuestEmail" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">E-poçtunuz *</label>
+                        <input asp-for="GuestEmail" type="email" placeholder="orxan@mail.ru" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="GuestEmail" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label asp-for="GuestPhone" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Əlaqə nömrəsi *</label>
+                        <input asp-for="GuestPhone" type="text" placeholder="+994 50 123 45 67" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="GuestPhone" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label asp-for="GuestsCount" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Qonaqların sayı *</label>
+                        <input asp-for="GuestsCount" type="number" min="1" max="10" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="GuestsCount" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+                </div>
+
+                <!-- CALENDAR DATES -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label asp-for="CheckIn" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Giriş tarixi *</label>
+                        <input asp-for="CheckIn" type="date" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="CheckIn" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label asp-for="CheckOut" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Çıxış tarixi *</label>
+                        <input asp-for="CheckOut" type="date" class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white transition-colors" required />
+                        <span asp-validation-for="CheckOut" class="text-xs text-red-400 block mt-1"></span>
+                    </div>
+                </div>
+
+                <!-- SPECIAL REQUESTS -->
+                <div class="space-y-1">
+                    <label asp-for="SpecialRequests" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Xüsusi qeydləriniz</label>
+                    <textarea asp-for="SpecialRequests" rows="3" placeholder="Məsələn: Erkən giriş, əlavə yataq və ya hava limanından transfer istəyi..." class="w-full bg-zinc-950 border border-zinc-800 focus:border-gold-500 text-xs sm:text-sm rounded-lg p-3 outline-none text-white resize-none transition-colors"></textarea>
+                    <span asp-validation-for="SpecialRequests" class="text-xs text-red-400 block mt-1"></span>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-700 text-black font-extrabold p-4 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer transition-transform duration-300 hover:scale-[1.01] mt-6 shadow-xl">
+                    <i class="fa-solid fa-bell mr-1"></i>
+                    <span>Sifarişi Göndər</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>

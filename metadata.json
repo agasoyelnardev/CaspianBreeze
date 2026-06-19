@@ -1,0 +1,6 @@
+{
+  "name": "Caspian Breeze Resort",
+  "description": "Müasir dizaynlı, hamar animasiyalı və mükəmməl funksionallığa malik premium lüks otel saytı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,75 @@
+@model List<Testimonial>
+@{
+    ViewData["Title"] = "Rəylərin İdarəsi";
+    Layout = "_AdminLayout";
+}
+
+<div class="space-y-6">
+    
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">Qonaq Rəylərinin İdarəsi</h1>
+        <p class="text-xs text-zinc-500 font-light">Müştərilərin daxil etdiyi rəylərin və ulduz reytinqlərin doğruluğunu analiz edin, lüzumsuz rəyləri siyahıdan silin.</p>
+    </div>
+
+    <!-- TESTIMONIALS GRID TABLE -->
+    <div class="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="border-b border-zinc-800 text-zinc-500 uppercase tracking-wider text-[10px]">
+                        <th class="py-3 px-4">Qonaq Adı</th>
+                        <th class="py-3 px-4 font-mono">Otaq Sinfi</th>
+                        <th class="py-3 px-4">Reytinq</th>
+                        <th class="py-3 px-5">Rəy Şərhi</th>
+                        <th class="py-3 px-4">Tarix</th>
+                        <th class="py-3 px-4 text-right">Fəaliyyət</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800/50">
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-zinc-500 text-xs font-light">Sistemdə heç bir rəy qeydə alınmayıb.</td>
+                        </tr>
+                    }
+                    @foreach (var review in Model)
+                    {
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="py-4 px-4 font-bold text-zinc-200">
+                                @review.Name
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="bg-amber-600/10 text-amber-500 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded">
+                                    @review.RoomCategory
+                                </span>
+                            </td>
+                            <td class="py-4 px-4 text-amber-400">
+                                <div class="flex text-[10px]">
+                                    @for(int i = 0; i < review.Rating; i++)
+                                    {
+                                        <i class="fa-solid fa-star mr-0.5"></i>
+                                    }
+                                </div>
+                            </td>
+                            <td class="py-4 px-5 text-zinc-400 max-w-xs truncate" title="@review.Comment">
+                                "@review.Comment"
+                            </td>
+                            <td class="py-4 px-4 font-mono text-[10px] text-zinc-500">
+                                @review.Date
+                            </td>
+                            <td class="py-4 px-4 text-right">
+                                <form asp-action="DeleteTestimonial" asp-route-id="@review.Id" method="post" class="inline" onsubmit="return confirm('Bu müştəri rəyini həmişəlik silmək istədiyinizdən əminsiniz?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="bg-red-950 hover:bg-red-900 border border-red-500/30 text-red-400 px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors block ml-auto">
+                                        <i class="fa-solid fa-trash-can mr-1"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
